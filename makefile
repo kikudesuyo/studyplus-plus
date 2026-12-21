@@ -32,7 +32,7 @@ setup-gcp:
 .PHONY: push-studyplus deploy-studyplus
 
 WEEKLY_BATTLE_JOB_ENDPOINT = "https://studyplus-api-445395497817.asia-northeast1.run.app/weekly-study-battle"
-BOT_LIKE_JOB_ENDPOINT = "https://studyplus-api-445395497817.asia-northeast1.run.app/timeline/followees/records/like/bot"
+BOT_LIKE_JOB_ENDPOINT = "https://studyplus-api-445395497817.asia-northeast1.run.app/followees/records/like/bot"
 
 DEV_DB_PATH = api/studyplus-plus.db
 
@@ -54,7 +54,7 @@ deploy-studyplus:
 		--max-instances=1 \
 		--min-instances=0 \
 		--memory=256Mi \
-		--timeout=30s \
+		--timeout=300s
 
 studyplus-all: push-studyplus deploy-studyplus
 
@@ -64,7 +64,7 @@ cron-weekly-study-battle:
 	gcloud scheduler jobs create http register-weekly-battle-job \
 		--location=$(GCP_REGION) \
 		--description="1週間の勉強結果をStudyplusにPOSTする" \
-		--schedule="0 19 * * 0" \  
+		--schedule="0 19 * * 0" \
 		--uri ${WEEKLY_BATTLE_JOB_ENDPOINT} \
 		--http-method=POST \
 		--time-zone="UTC" \

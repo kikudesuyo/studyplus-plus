@@ -46,4 +46,7 @@ def get_user_study_records(
                     record_datetime=record.record_datetime,
                 )
             )
+        # 続きがなければ終了する(同じページを読み続けないようにする)
+        if not feeds_res.feeds or feeds_res.next in ("", next_until):
+            return weekly_study_records
         next_until = feeds_res.next
