@@ -9,19 +9,16 @@ conn = sqlite3.connect(uri, uri=True)
 
 cur = conn.cursor()
 
-cur.execute(
-    """
+cur.execute("""
     CREATE TABLE IF NOT EXISTS user (
         id INTEGER PRIMARY KEY AUTOINCREMENT,
         studyplus_user_id TEXT NOT NULL UNIQUE,
         name TEXT NOT NULL,
         created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
     );
-    """
-)
+    """)
 
-cur.execute(
-    """
+cur.execute("""
     CREATE TABLE IF NOT EXISTS battle (
         id INTEGER PRIMARY KEY AUTOINCREMENT,
         name TEXT NOT NULL,
@@ -29,11 +26,9 @@ cur.execute(
         end_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
         created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
     );
-    """
-)
+    """)
 
-cur.execute(
-    """    
+cur.execute("""    
     CREATE TABLE IF NOT EXISTS result   (
         id INTEGER PRIMARY KEY AUTOINCREMENT,
         user_id INTEGER NOT NULL REFERENCES user(id),
@@ -41,8 +36,7 @@ cur.execute(
         place INTEGER NOT NULL,
         created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
     );
-    """
-)
+    """)
 
 cur.execute(
     "INSERT OR IGNORE INTO user (studyplus_user_id, name) VALUES ('1262ce7472e611e8a7090a4fa595880a', 'いく');"
