@@ -18,11 +18,9 @@ def create_user(db: Connection, user_id: str, username: str):
 
 def get_users(db: Connection) -> List[UserModel]:
     cur = db.cursor()
-    cur.execute(
-        """
+    cur.execute("""
         SELECT id, studyplus_user_id, name FROM user
-        """
-    )
+        """)
     records = cur.fetchall()
     cur.close()
     return [
