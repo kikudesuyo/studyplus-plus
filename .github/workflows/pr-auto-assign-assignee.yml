@@ -4,6 +4,8 @@ on:
     types: [opened]
 jobs:
   assign:
+    # Dependabot は assignee にできず失敗するので除く
+    if: github.actor != 'dependabot[bot]'
     runs-on: ubuntu-latest
     permissions:
       pull-requests: write
